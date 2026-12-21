@@ -1,0 +1,43 @@
+name: Render Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Nama folder proyek di projects/"
+        required: true
+        default: "sumur-resapan"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Ambil repositori
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Siapkan ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Pasang dependensi proyek
+        working-directory: projects/${{ inputs.project }}
+        run: npm install --no-audit --no-fund
+
+      - name: Render video
+        working-directory: projects/${{ inputs.project }}
+        run: npm run render
+
+      - name: Unggah hasil render
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.project }}-mp4
+          path: projects/${{ inputs.project }}/out/*.mp4
+          if-no-files-found: error
