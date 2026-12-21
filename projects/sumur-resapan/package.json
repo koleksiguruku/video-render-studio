@@ -1,0 +1,1 @@
+{"dependencies":{"puppeteer":"^25.16.0","three":"^0.187.0"},"name":"sumur-resapan","private":true,"scripts":{"render":"node src/render.mjs"},"type":"module"}
