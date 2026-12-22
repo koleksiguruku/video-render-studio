@@ -1,0 +1,1 @@
+{"dependencies":{},"name":"tes-blender","private":true,"scripts":{"render":"node src/render.mjs"},"type":"module"}
