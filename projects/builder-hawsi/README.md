@@ -2,8 +2,9 @@
 
 Contoh 10 detik gratis penuh untuk seri built it sumur resapan.
 Karakter builder Hawsi dari lembar karakter kiriman pemilik,
-pose-pose-nya dipotong jadi sprite dan dihidupkan di dunia
-cutaway dengan Pillow, render di GitHub Actions lewat workflow
+pose-pose-nya dipotong transparan dengan rembg (isnet) dan
+ditanam menyatu di dunia cutaway dengan Pillow (tanpa kartu),
+render di GitHub Actions lewat workflow
 umum **Render Video**, input proyek `builder-hawsi`.
 
 Nol kredit Flow, nol API berbayar. Voiceover lama dipakai ulang
